@@ -59,7 +59,7 @@ console.log('hello')
 - `AGENTS.md`、`.cursor/rules/naoiw-default.mdc`、`.github/copilot-instructions.md` に共通AI指示を配置し、`AGENTS.md` に本サイト固有の規則を追記。
 - `.github/workflows/sync-ai-rules.yml` は共通ルール変更を手動で取り込むPRを作成（デフォルトのmainに導入後に実行可能）。
 - `.github/dependabot.yml` はpnpm依存とGitHub Actionsを月次更新確認。minor/patchをグループ化、majorは個別PR。自動マージなし。
-- 短命ブランチから `develop` 宛PR → CI・オンラインプレビュー → 承認後に `main` 宛PRで本番反映。
+- AIは `develop` 宛PRをCI成功後に個別承認なしでマージできる。プレビュー・差分確認後に `develop` → `main` のPRを作成して停止し、mainのマージはユーザーの明示的な許可を待つ。
 - Branch rulesets / Dependabot alerts / ActionsによるPR作成許可などGitHubのSettings項目は**自動設定されません**。
 
 詳細は [開発手順](docs/DEVELOPMENT.md)、[Pages公開方式](docs/DEPLOYMENT.md) を参照。
@@ -79,7 +79,7 @@ pnpm build
 
 `out/`へ静的サイトを出力。develop向けの静的ビルドは
 `NEXT_PUBLIC_BASE_PATH=/develop pnpm build` で確認できます。
-実装は`develop`から短命ブランチを作り、`develop`向けPRで検証します。プレビュー確認後、ユーザーの承認を得て`main`向けPRをマージします。
+実装は`develop`から短命ブランチを作り、`develop`向けPRで検証します。AIはCI成功後に個別承認なしでdevelopへマージし、プレビュー・差分確認後にmain向けPRを作成して停止します。mainへのマージはユーザーの明示的な許可が必要です。
 
 ## 主なファイル
 

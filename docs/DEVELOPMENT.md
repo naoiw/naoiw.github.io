@@ -27,8 +27,11 @@ pnpm build
 開発フロー:
 1. 関連Issue/PR・ブランチを確認し、最新の `develop` を基点に短命ブランチを作成。
 2. テスト・ビルド後に `develop` 宛PRを作成し `Validate develop` を実行。
-3. マージ後の `/develop/` プレビューを確認。
-4. `develop` → `main` の別PRで差分とCIを確認し、ユーザーのマージ許可を得てから公開。
+3. CI成功後、AIは個別承認なしでdevelopへマージし、developのCIと `/develop/` プレビューを確認。
+4. mainとの差分を確認し、`develop` → `main` のPRを作成（既存PRがあれば再利用）。
+5. AIはここで停止し、PR・検証結果・未確認事項を報告。mainへの直接push・無断マージ・自動マージ有効化は禁止。main向けPRのマージはユーザーの明示的な許可が必要。
+
+この承認境界は本リポジトリ固有の例外として共通規約より優先する。既存のRulesets・CIを迂回せず、CI失敗や競合を解消できない場合は報告して停止する。個別のユーザー指示があれば優先する。
 
 ## 開発プレビューの確認
 
@@ -51,7 +54,7 @@ Windows PowerShellでは`$env:NEXT_PUBLIC_BASE_PATH='/develop'; pnpm build`と�
 2. `app/projects.json`にオブジェクトを1件追加する。表示順は配列順。
 3. タイトル・説明・カテゴリ・略号を設定する。開発中の補足は任意の`status`で表す。
 4. `pnpm test`と`pnpm build`を実行し、PC・スマートフォン幅で表示を確認する。
-5. 作業ブランチから`develop`宛のPRを作成し、検証・プレビュー確認後に`main`への反映を判断する。
+5. 作業ブランチから`develop`宛のPRを作成し、CI成功後は個別承認なしでマージできる。検証・プレビュー確認後にmain向けPRを作成し、ユーザーのマージ許可を待つ。
 
 新しい分類を増やす場合は、`app/projects.ts`の型・ラベル定義、`app/global.css`のカード配色、`tests/projects.test.mjs`の許容カテゴリ、`docs/SPEC.md`の仕様も同時に更新する。
 
@@ -82,7 +85,7 @@ Windows PowerShellでは`$env:NEXT_PUBLIC_BASE_PATH='/develop'; pnpm build`と�
 2. 先頭にFront Matterの`title`、`date`、`description`を書き、必要なら`updated`と`tags`を追加する。
 3. 本文はMarkdownで記載。見出し・段落・強調・リスト・表・引用・リンク・画像・コードブロックに対応。
 4. `pnpm test`と`pnpm build`で確認し、短命ブランチから`develop`宛にPRを作成する。
-5. `https://naoiw.github.io/develop/blog/`から記事を確認して、承認後に`main`へマージする。
+5. CI成功後は個別承認なしでdevelopへマージし、`https://naoiw.github.io/develop/blog/`から記事を確認してmain向けPRを作成する。AIはそこで停止し、明示的なマージ許可を待つ。
 
 ```markdown
 ---
