@@ -27,7 +27,8 @@
 ## naoiw.github.io 固有の指示
 
 - 本サイトは React / Next.js 16 の静的エクスポート。Viteへ移行したり react-vite-template のアプリ実装をコピーしたりしない。
-- `main` は本番 https://naoiw.github.io/、`develop` はプレビュー https://naoiw.github.io/develop/。短命の作業ブランチ → develop向けPR・CI・プレビュー確認 → ユーザー承認後に develop → main のPRで公開する。
+- `main` は本番 https://naoiw.github.io/、`develop` はプレビュー https://naoiw.github.io/develop/。短命の作業ブランチ → develop向けPR・CI・プレビュー確認 → develop → mainのPRで公開する。
+- **AIの承認境界:** 本リポジトリ固有の例外として、AIは個別承認なしで短命ブランチの作成・push、develop向けPR作成、CI成功後のdevelopへのマージまで実施できる。既存のRulesets・CIは迂回しない。develop反映後、検証・差分を確認してdevelop → mainのPRを作成（既存PRがあれば再利用）した時点で停止し、ユーザーに報告する。mainへの直接push・無断マージ・自動マージ有効化は禁止し、main向けPRのマージには当該PRに対するユーザーの明示的な許可が必要。個別指示があれば優先する。 CI失敗や競合を解消できない場合は停止し、未確認事項を報告する。
 - 作品の管理は `app/projects.json`、カテゴリーは `app/projects.ts`、検証は `tests/projects.test.mjs` を参照する。
 - ブログは `content/posts/*.md` から静的生成する。関連仕様は `docs/SPEC.md` と `docs/DEVELOPMENT.md` を優先する。
 - `Validate develop` は共有Node CIに加え、Next.jsの `/develop` 向けビルドを検証する。workflow_runのトリガーに使われているため**ワークフロー名を変更しない**。
