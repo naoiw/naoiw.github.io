@@ -136,6 +136,18 @@
     "repository": "https://github.com/naoiw/qr-maker"
   },
   {
+    "id": "quad-qr-maker",
+    "name": "Quad QR Maker",
+    "description": "四隅のうち隠す角に応じて4つの異なる文字列を読み取れるQRコードを生成・検証する実験ツール。",
+    "category": "tool",
+    "initials": "QQ",
+    "url": "https://naoiw.github.io/quad-qr-maker/",
+    "repository": "https://github.com/naoiw/quad-qr-maker",
+    "additionalCategories": [
+      "experiment"
+    ]
+  },
+  {
     "id": "music-video-maker",
     "name": "Music Video Maker",
     "description": "MP3と画像を合成し、音声フィルタで音質を調整してMP4動画を生成するローカルGUIツール。",
