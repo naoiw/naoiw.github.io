@@ -158,6 +158,15 @@
     "status": "開発中"
   },
   {
+    "id": "hide-archived-repositories",
+    "name": "Hide Archived Repositories",
+    "description": "GitHubのアーカイブ済みリポジトリを半透明化・非表示にできるChrome拡張機能。",
+    "category": "tool",
+    "initials": "HAR",
+    "url": "https://github.com/naoiw/hide-archived-repositories/releases",
+    "repository": "https://github.com/naoiw/hide-archived-repositories"
+  },
+  {
     "id": "saizeriya-order",
     "name": "Saizeriya Order",
     "description": "サイゼリヤの料理写真と商品名から4桁の注文番号を当てる非公式クイズ。ギャラリーで番号も確認可能。",
